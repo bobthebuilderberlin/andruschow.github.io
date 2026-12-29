@@ -766,7 +766,13 @@ video {
   }
 }html {
   font-size: 11px;
-  background-color: #000000a1;
+  background-color: #e6edf7;
+}@media screen {
+  .page {
+    background-color: #fff;
+    border-color: #cbd8ea;
+    box-shadow: 0 8px 30px rgba(30, 60, 110, 0.1);
+  }
 }@media (min-width: 640px) {
   html {
     font-size: calc(11px + (16 - 11) * (100vw - 640px) / (833 - 640));
