@@ -183,6 +183,10 @@ async function render(browser, url) {
   await loaded;
 
   const width = await evaluate(`(${fitToCard})()`);
+  // The download button makes no sense in the downloaded file.
+  await evaluate(
+    `document.querySelectorAll("a[download]").forEach((a) => { a.style.display = "none"; })`
+  );
   await setWidth(width);
   const height = await evaluate(
     "document.fonts.ready.then(() => Math.ceil(document.documentElement.getBoundingClientRect().height))"
