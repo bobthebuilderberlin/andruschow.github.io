@@ -1,0 +1,30 @@
+#!/bin/sh
+# Regenerates the resume PDF when the commit changes the CV page, and adds it to
+# the commit. Enable once per clone: git config core.hooksPath .githooks
+set -e
+
+pdf=docs/robert_andruschow_resume.pdf
+
+# Everything in docs/ counts, except files that don't affect how the page looks.
+if git diff --cached --quiet -- docs ":!$pdf" ':!docs/favicon.*' ':!docs/CNAME' ':!docs/_config.yml'; then
+  exit 0
+fi
+
+# Git apps on the Mac don't start hooks with the PATH of your terminal.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.volta/bin"
+if ! command -v node >/dev/null 2>&1 && [ -s "$HOME/.nvm/nvm.sh" ]; then
+  . "$HOME/.nvm/nvm.sh"
+fi
+
+# Render what is being committed, not unstaged edits in the working tree.
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git ls-files -z -- docs | git checkout-index -z --stdin --prefix="$tmp/"
+
+echo "CV page changed, generating the PDF..."
+if ! node scripts/generate-pdf.js "$tmp/docs" "$pdf"; then
+  echo "Commit stopped, because the PDF would be out of date." >&2
+  echo "To commit without a new PDF: git commit --no-verify" >&2
+  exit 1
+fi
+git add -- "$pdf"

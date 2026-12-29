@@ -14,7 +14,9 @@
   "author": "Thomas Leon Highbaugh <thighbaugh@zoho.com>",
   "scripts": {
     "serve": "concurrently \"postcss ./tailwind.css -o docs/build.css --watch\"  \"live-server ./docs \"",
-    "build": "cross-env NODE_ENV=build postcss ./tailwind.css -o ./docs/build.css"
+    "build": "cross-env NODE_ENV=build postcss ./tailwind.css -o ./docs/build.css",
+    "pdf": "node scripts/generate-pdf.js",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@fullhuman/postcss-purgecss": "^5.0.0",

@@ -1,0 +1,8 @@
+#!/bin/sh
+# "git commit <file>" (also used by JetBrains IDEs) commits from a temporary index,
+# so the PDF added by pre-commit is missing in the real one, and the next commit
+# would bring back the old PDF. Sync it if the working copy is what was committed.
+pdf=docs/robert_andruschow_resume.pdf
+if git diff --quiet HEAD -- "$pdf"; then
+  git add -- "$pdf"
+fi
