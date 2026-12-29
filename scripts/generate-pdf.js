@@ -20,8 +20,9 @@ const OUTPUT = path.resolve(
   process.argv[3] || path.join(ROOT, "docs", "robert_andruschow_resume.pdf")
 );
 
-// Browser window width in CSS pixels. Must stay above the "lg" breakpoint
-// (1079.5px) in tailwind.config.js to get the desktop layout.
+// Browser window width in CSS pixels that the page is laid out for. Must stay
+// above the "lg" breakpoint (1079.5px) in tailwind.config.js to get the desktop
+// layout. The PDF itself is narrower, see fitToCard.
 const WIDTH = 1089;
 const TIMEOUT_MS = 60000;
 
@@ -116,6 +117,28 @@ function connect(chrome) {
   };
 }
 
+// Runs in the page. Freezes the media queries as they apply now, so that the
+// desktop layout survives a narrower page, and returns the page width that makes
+// the margins left and right of the CV as wide as the one above it.
+function fitToCard() {
+  const freeze = (rules) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSMediaRule)
+        rule.media.mediaText = matchMedia(rule.media.mediaText).matches ? "all" : "not all";
+      if (rule.cssRules) freeze(rule.cssRules);
+    }
+  };
+  for (const sheet of document.styleSheets) {
+    // Sheets from other sites (fonts, icons) can't be read, and don't need it.
+    if (sheet.href && new URL(sheet.href).origin !== location.origin) continue;
+    freeze(sheet.cssRules);
+  }
+  const card = document.querySelector(".page").getBoundingClientRect();
+  // Chrome prints at 300 dpi. Only multiples of 8px fit that exactly, any other
+  // width leaves a thin white line at the right edge.
+  return Math.round((card.width + 2 * card.top) / 8) * 8;
+}
+
 async function render(browser, url) {
   const { targetId } = await browser.send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await browser.send("Target.attachToTarget", { targetId, flatten: true });
@@ -137,29 +160,40 @@ async function render(browser, url) {
   await send("Network.enable");
   await send("Page.enable");
   await send("Emulation.setEmulatedMedia", { media: "screen" });
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: WIDTH,
-    height: 1000,
-    deviceScaleFactor: 1,
-    mobile: false,
-  });
+  const setWidth = (width) =>
+    send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height: 1000,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await send("Runtime.evaluate", {
+      expression,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    if (exceptionDetails)
+      throw new Error(exceptionDetails.exception?.description || exceptionDetails.text);
+    return result.value;
+  };
+
+  await setWidth(WIDTH);
   await send("Page.navigate", { url });
   await loaded;
 
-  const { result, exceptionDetails } = await send("Runtime.evaluate", {
-    expression:
-      "document.fonts.ready.then(() => Math.ceil(document.documentElement.getBoundingClientRect().height))",
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (exceptionDetails) throw new Error(exceptionDetails.text);
+  const width = await evaluate(`(${fitToCard})()`);
+  await setWidth(width);
+  const height = await evaluate(
+    "document.fonts.ready.then(() => Math.ceil(document.documentElement.getBoundingClientRect().height))"
+  );
   // A missing font or icon set would silently change the look of the PDF.
   if (problems.length) throw new Error("Could not load:\n  " + problems.join("\n  "));
 
   const { data } = await send("Page.printToPDF", {
     printBackground: true,
-    paperWidth: WIDTH / 96,
-    paperHeight: (result.value + 1) / 96, // +1px: rounding must not add a page
+    paperWidth: width / 96,
+    paperHeight: (height + 1) / 96, // +1px: rounding must not add a page
     marginTop: 0,
     marginBottom: 0,
     marginLeft: 0,
