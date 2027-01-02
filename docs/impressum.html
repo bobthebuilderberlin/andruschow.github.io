@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, noimageindex" />
+    <title>Legal Notice (Impressum) — Robert Andruschow</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+    <!-- Only local files here, not build.css, because that loads Google Fonts. -->
+    <link href="/jost.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 1.5rem;
+            background: #e6edf7;
+            color: #3c3c3c;
+            font: 1.0625rem/1.5 Jost, system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 36rem;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #fff;
+            border: 1px solid #cbd8ea;
+            border-radius: 1rem;
+            box-shadow: 0 8px 30px rgba(30, 60, 110, 0.1);
+        }
+
+        h1 {
+            margin: 0 0 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px solid #93c5fd;
+            color: #3b82f6;
+            font-size: 1.75rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            margin: 1.5rem 0 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            color: #2563eb;
+        }
+
+        address {
+            font-style: normal;
+            white-space: pre-line;
+            outline: none;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            border: 0;
+            border-radius: 0.25rem;
+            background: #2563eb;
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .links {
+            margin: 2rem 0 0;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Legal Notice (Impressum)</h1>
+
+        <h2>Information according to § 5 DDG</h2>
+        <!-- Base64 (UTF-8), so that simple bots can't collect the address. Last line: email. -->
+        <button type="button" id="show" data-details="Um9iZXJ0IEFuZHJ1c2Nob3cKQmF1bXNjaHVsZW5zdHJhw59lIDY4CjEyNDM3IEJlcmxpbgpyb2JlcnRAYW5kcnVzY2hvdy5kZQ==" hidden>Show contact details</button>
+        <address id="details" tabindex="-1" hidden></address>
+        <noscript>
+            <img src="/contact-details.svg" width="230" height="140"
+                alt="Name, postal address and email address of Robert Andruschow, as an image. Turn on JavaScript to get them as text." />
+        </noscript>
+
+        <p class="links"><a href="/#contact">Contact form</a> · <a href="/">Back to the CV</a></p>
+    </main>
+    <script src="/imprint.js"></script>
+</body>
+
+</html>

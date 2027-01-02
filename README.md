@@ -14,7 +14,7 @@ The downloadable PDF is generated from the page with Google Chrome. The hook in
 
 The form in `docs/index.html` (`docs/contact.js`) sends to the Cloudflare Worker in
 `contact-worker/`, which checks the visitor with Turnstile and emails the message to
-robert@andruschow.de. Nothing is stored. The form stays hidden until `data-sitekey` is set.
+my email. Nothing is stored. The form stays hidden until `data-sitekey` is set.
 
 Set up once, in `contact-worker/`:
 
@@ -23,7 +23,7 @@ npx wrangler@4 login
 # Adds records for cf-bounce.andruschow.de, the Google MX record stays as it is
 npx wrangler@4 email sending enable andruschow.de
 # Then click the link in the email from Cloudflare
-npx wrangler@4 email routing addresses create robert@andruschow.de
+npx wrangler@4 email routing addresses create <my-email>
 # Prints the sitekey (for data-sitekey in docs/index.html) and the secret
 npx wrangler@4 turnstile widget create andruschow-contact --domain andruschow.de --mode managed
 npx wrangler@4 secret put TURNSTILE_SECRET
