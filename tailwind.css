@@ -79,3 +79,55 @@ body .icon-parent::before {
 i:hover {
   color: #3c3c3c !important;
 }
+
+/* Contact form. Font size in px: below 16px iPhones zoom in on focus. */
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  font-size: 16px;
+}
+
+.contact-form label {
+  color: theme(colors.gray.700);
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid theme(colors.gray.400);
+  border-radius: 0.25rem;
+  background-color: #fff;
+  font-weight: 400;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: theme(colors.blue.500);
+  outline: 2px solid theme(colors.blue.300);
+}
+
+#contact-turnstile:empty {
+  display: none;
+}
+
+#contact-status a {
+  color: theme(colors.blue.500);
+}
+
+#contact-status.contact-error {
+  color: theme(colors.red.700);
+}
+
+@screen sm {
+  .contact-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-wide {
+    grid-column: 1 / -1;
+  }
+}

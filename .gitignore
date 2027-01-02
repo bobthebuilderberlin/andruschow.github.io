@@ -8,3 +8,7 @@ yarn.lock
 
 .idea/
 *.iml
+
+# contact-worker
+.dev.vars
+.wrangler/

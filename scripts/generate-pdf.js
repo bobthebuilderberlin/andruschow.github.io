@@ -183,9 +183,10 @@ async function render(browser, url) {
   await loaded;
 
   const width = await evaluate(`(${fitToCard})()`);
-  // The download button makes no sense in the downloaded file.
+  // The download button makes no sense in the downloaded file, and the footer
+  // with the legal notice belongs to the website, not to the CV.
   await evaluate(
-    `document.querySelectorAll("a[download]").forEach((a) => { a.style.display = "none"; })`
+    `document.querySelectorAll("a[download], [data-pdf-hide]").forEach((a) => { a.style.display = "none"; })`
   );
   await setWidth(width);
   const height = await evaluate(

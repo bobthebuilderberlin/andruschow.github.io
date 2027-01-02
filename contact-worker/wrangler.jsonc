@@ -1,0 +1,30 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "andruschow-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // The first deploy creates the DNS record and the certificate for it.
+  "routes": [{ "pattern": "contact.andruschow.de", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "vars": {
+    "ALLOWED_ORIGINS": "https://andruschow.de",
+    "MAIL_FROM": "contact-form@andruschow.de",
+    "MAIL_TO": "robert@andruschow.de"
+  },
+  // Not in git: npx wrangler@4 secret put TURNSTILE_SECRET
+  "secrets": { "required": ["TURNSTILE_SECRET"] },
+
+  // This Worker can't send to anyone else, whatever happens in the code.
+  "send_email": [{ "name": "EMAIL", "destination_address": "robert@andruschow.de" }],
+
+  // Per IP address: 5 requests a minute.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  // Log errors only, not every request with the visitor's IP address.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

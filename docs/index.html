@@ -58,20 +58,33 @@
                 </section>
 
                 <section class="">
-                    <div class="max-h-52 max-w-52 overflow-hidden relative aspect-square flex mb-6"
+                    <div class="max-h-52 max-w-52 overflow-hidden relative aspect-square flex mx-auto mb-6"
                         style="height: 60vh;">
                         <img class="rounded-full h-full object-cover" src="portrait.jpg" alt="">
                     </div>
-                    <a href="/robert_andruschow_resume.pdf" download>
-                        <button
-                            class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 mx-4 rounded inline-flex items-center">
-                            <svg class="fill-current w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 20 20">
-                                <path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z" />
-                            </svg>
-                            <span>Download Resume</span>
-                        </button>
-                    </a>
+                    <div class="flex flex-col gap-2 items-center sm:flex-row sm:justify-center">
+                        <a href="/robert_andruschow_resume.pdf" download>
+                            <button
+                                class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 rounded inline-flex items-center whitespace-nowrap">
+                                <svg class="fill-current w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 20 20">
+                                    <path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z" />
+                                </svg>
+                                <span>Download Resume</span>
+                            </button>
+                        </a>
+                        <!-- Shown by contact.js, left out of the PDF -->
+                        <a href="#contact" data-contact data-pdf-hide hidden>
+                            <button
+                                class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 rounded inline-flex items-center whitespace-nowrap">
+                                <svg class="fill-current w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 20 20" aria-hidden="true">
+                                    <path d="M18 2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2h16zm-4.37 9.1L20 16v-2l-5.12-3.9L20 6V4l-10 8L0 4v2l5.12 4.1L0 14v2l6.37-4.9L10 14l3.63-2.9z" />
+                                </svg>
+                                <span>Contact me</span>
+                            </button>
+                        </a>
+                    </div>
 
                 </section>
             </header>
@@ -145,11 +158,12 @@
 
                                     <li
                                         class="mt-1 leading-normal text-gray-500 transition duration-100 ease-in hover:text-gray-700 text-md">
-                                        <a href="mailto:robert@andruschow.de" class="group text-blue-500">
+                                        <!-- Full address, so that the link also works in the PDF -->
+                                        <a href="https://andruschow.de/#contact" class="group text-blue-500">
                                             <span class="inline-block w-28 text-lg font-semibold text-gray-700 leading-snugish">
-                                                Email:
+                                                Contact:
                                             </span>
-                                            robert@andruschow.de
+                                            Contact me
                                             <span
                                                 class="inline-block font-normal text-gray-500 transition duration-100 ease-in group-hover:text-gray-700 print:text-black">
                                                 ↗
@@ -797,6 +811,36 @@
                 </section>
                 <!-- end Page -->
     </main>
+    <!-- Contact form: shown by contact.js, sent by contact-worker/. Not part of the CV either. -->
+    <section id="contact" data-contact data-pdf-hide hidden
+        class="p-3 mx-auto max-w-3xl rounded-2xl border font-jost sm:p-9 md:px-16 print:hidden page xsm:p-8 md:max-w-letter">
+        <h2 class="pb-2 mb-4 text-2xl font-bold text-blue-500 border-b-4 border-blue-300">Contact me</h2>
+        <!-- data-sitekey: from the Turnstile widget in the Cloudflare dashboard. Public, not a secret. -->
+        <form id="contact-form" class="contact-form" method="post" data-sitekey="0x4AAAAAAHNrJMyKVsYpdqXk"
+            data-endpoint="https://contact.andruschow.de">
+            <label>Name
+                <input type="text" name="name" autocomplete="name" maxlength="100" required />
+            </label>
+            <label>Email
+                <input type="email" name="email" autocomplete="email" maxlength="254" required />
+            </label>
+            <label class="contact-wide">Message
+                <textarea name="message" rows="6" maxlength="5000" required></textarea>
+            </label>
+            <div id="contact-turnstile" class="contact-wide"></div>
+            <p class="text-gray-500 contact-wide text-md">
+                Your message is sent to me by email through Cloudflare, which also checks that you are not a bot.
+                I only use your details to answer you.
+            </p>
+            <div class="contact-wide">
+                <button type="submit"
+                    class="py-2 px-4 font-bold text-white bg-blue-500 rounded hover:bg-blue-400 disabled:opacity-50">Send
+                    message</button>
+                <p id="contact-status" class="mt-2 text-gray-700 text-md" role="status"></p>
+            </div>
+        </form>
+    </section>
+    <script src="/contact.js"></script>
 </body>
 
 </html>

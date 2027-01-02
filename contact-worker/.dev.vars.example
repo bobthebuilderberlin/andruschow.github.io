@@ -1,0 +1,4 @@
+# For local tests: copy to .dev.vars. This is Cloudflare's public test key, it accepts
+# the test widget that docs/contact.js uses on localhost.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080
